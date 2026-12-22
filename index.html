@@ -2,652 +2,757 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>LUG Motos — Aluguel de Motos</title>
-  <meta name="description" content="Alugue sua moto no plano de opção de compra e comece a rodar ainda hoje com a LUG." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aluguel de moto em Fortaleza e Sobral | LUG Motos</title>
+  <meta name="description" content="Alugue sua moto para trabalhar com pagamento semanal. Aluguel ou opção de compra: no fim do contrato a moto é sua. Lojas em Fortaleza e Sobral. Contrato 100% digital." />
+  <link rel="canonical" href="https://www.lugmotos.com/" />
+  <meta name="theme-color" content="#1d1a5c" />
+  <link rel="icon" type="image/png" href="/img/logo-lug.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Prévia do link no WhatsApp, Instagram e Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="LUG Motos" />
+  <meta property="og:title" content="Aluguel de moto em Fortaleza e Sobral | LUG Motos" />
+  <meta property="og:description" content="Pagamento semanal, aluguel ou opção de compra. Contrato 100% digital." />
+  <meta property="og:url" content="https://www.lugmotos.com/" />
+  <meta property="og:image" content="https://www.lugmotos.com/img/og-lug.jpg" />
+
+  <!-- Google: as duas lojas (aparece melhor nas buscas e no Maps) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AutoRental",
+        "name": "LUG Motos — Fortaleza",
+        "url": "https://www.lugmotos.com/",
+        "telephone": "+55 85 99872-5140",
+        "image": "https://www.lugmotos.com/img/logo-lug.png",
+        "address": {"@type": "PostalAddress", "streetAddress": "Rua Amélia Benebien, 515", "addressLocality": "Fortaleza", "addressRegion": "CE", "addressCountry": "BR"}
+      },
+      {
+        "@type": "AutoRental",
+        "name": "LUG Motos — Sobral",
+        "url": "https://www.lugmotos.com/",
+        "telephone": "+55 85 99872-5140",
+        "image": "https://www.lugmotos.com/img/logo-lug.png",
+        "address": {"@type": "PostalAddress", "streetAddress": "Rua Tabelião Ildefonso Cavalcante, 455 A", "addressLocality": "Sobral", "addressRegion": "CE", "addressCountry": "BR"}
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root{
-      --bg0:#070A1C;
-      --bg1:#0A0F2B;
-      --card: rgba(255,255,255,.06);
-      --text:#F5F7FF;
-      --muted: rgba(245,247,255,.75);
-      --pink:#FF2D86;
-      --pink2:#FF4DA1;
-      --ok:#34D399;
-      --shadow: 0 20px 60px rgba(0,0,0,.45);
-      --radius: 18px;
-      --radius2: 26px;
-      --max: 1120px;
+      --navy:#1d1a5c;
+      --navy-2:#2a2580;
+      --navy-dark:#120f3d;
+      --pink:#e5307f;
+      --pink-dark:#c81f68;
+      --pink-soft:#fde8f1;
+      --green:#1faa59;
+      --green-dark:#178a48;
+      --bg:#f5f6fb;
+      --card:#ffffff;
+      --text:#17173a;
+      --muted:#5a5f7d;
+      --line:#e3e5ef;
+      --radius:16px;
+      --shadow:0 10px 30px rgba(23,23,58,.08);
+      --max:1160px;
     }
-
     *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-      color:var(--text);
-      background:
-        radial-gradient(1200px 700px at 20% 10%, rgba(45,60,255,.25), transparent 60%),
-        radial-gradient(900px 600px at 80% 20%, rgba(255,45,134,.22), transparent 55%),
-        linear-gradient(180deg, var(--bg0), var(--bg1));
-      overflow-x:hidden;
-    }
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+    img,svg{display:block;max-width:100%}
+    a{color:inherit}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-    a{color:inherit;text-decoration:none}
-    .container{max-width:var(--max); margin:0 auto; padding:0 18px;}
-    .topbar{
-      position:sticky; top:0; z-index:20;
-      backdrop-filter: blur(14px);
-      background: rgba(7,10,28,.55);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    .topbar .inner{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 0;
-      gap:14px;
-    }
+    /* Botões */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;white-space:nowrap;font-family:inherit}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-pink{background:var(--pink);color:#fff}
+    .btn-pink:hover{background:var(--pink-dark)}
+    .btn-green{background:var(--green);color:#fff}
+    .btn-green:hover{background:var(--green-dark)}
+    .btn-ghost{background:transparent;border-color:var(--line);color:var(--navy)}
+    .btn-ghost:hover{border-color:var(--navy)}
+    .btn-light{background:#fff;color:var(--navy)}
+    .btn-outline-light{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+    .btn-outline-light:hover{border-color:#fff}
+    .btn svg{width:18px;height:18px;flex:none}
 
-    .brand{display:flex; align-items:center; gap:12px; min-width: 180px;}
-    .brand img{width:44px; height:44px; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.35);}
-    .brand .name{font-weight:800; letter-spacing:.2px; line-height:1.1}
-    .brand .tag{font-size:12px; color:var(--muted); margin-top:2px}
+    /* Topo */
+    .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .topbar .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .brand img{width:42px;height:42px;border-radius:10px}
+    .brand b{font-size:18px;color:var(--navy);letter-spacing:-.2px}
+    .brand small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:-2px}
+    .nav{display:flex;gap:4px}
+    .nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;color:var(--muted)}
+    .nav a:hover{color:var(--navy);background:var(--bg)}
+    .top-actions{display:flex;gap:10px;align-items:center}
+    .top-actions .btn{padding:10px 16px;font-size:14px}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer;color:var(--navy)}
+    .mobile-nav{display:none;border-top:1px solid var(--line);background:#fff}
+    .mobile-nav a{display:block;padding:14px 20px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--navy)}
+    .mobile-nav.open{display:block}
 
-    nav{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
-    nav a{
-      font-size:13px; color:var(--muted);
-      padding:8px 10px; border-radius:999px;
-      border:1px solid transparent;
-    }
-    nav a:hover{color:var(--text); border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.05);}
+    /* Destaque */
+    .hero{position:relative;background:radial-gradient(900px 500px at 85% 0%,rgba(229,48,127,.28),transparent 60%),linear-gradient(135deg,var(--navy-dark),var(--navy) 55%,var(--navy-2));color:#fff;padding:64px 0 120px;overflow:hidden}
+    .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+    .hero .grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:600}
+    .pill i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+    .hero h1{font-size:50px;line-height:1.08;margin:18px 0 16px;letter-spacing:-1px}
+    .hero h1 span{color:#ff6fae}
+    .hero p.lead{font-size:19px;color:rgba(255,255,255,.82);margin:0 0 28px;max-width:560px}
+    .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(255,255,255,.85);font-weight:600}
+    .checks li{display:flex;align-items:center;gap:8px}
+    .checks svg{width:18px;height:18px;color:#4ade80}
 
-    .actions{display:flex; gap:10px; align-items:center; justify-content:flex-end; min-width: 180px;}
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center;
-      padding:12px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.05);
-      color: var(--text);
-      font-weight:700;
-      font-size:13px;
-      cursor:pointer;
-      transition: transform .12s ease, background .12s ease, border-color .12s ease;
-      user-select:none;
-      white-space:nowrap;
-    }
-    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22);}
-    .btn.primary{
-      border-color: rgba(255,45,134,.55);
-      background: linear-gradient(135deg, rgba(255,45,134,.92), rgba(255,77,161,.86));
-      box-shadow: 0 18px 50px rgba(255,45,134,.18);
-    }
-    .btn.primary:hover{background: linear-gradient(135deg, rgba(255,45,134,1), rgba(255,77,161,.95));}
-    .btn.small{padding:10px 12px; font-size:12px;}
+    .form-card{background:#fff;color:var(--text);border-radius:20px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+    .form-card h2{margin:0;font-size:21px;color:var(--navy)}
+    .form-card p{margin:4px 0 18px;color:var(--muted);font-size:14px}
+    .field{margin-bottom:12px}
+    .field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--text)}
+    .field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--text)}
+    .field input:focus,.field select:focus{outline:none;border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(42,37,128,.12)}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .form-card .btn{width:100%;margin-top:6px;padding:15px}
+    .form-note{font-size:12px !important;margin:12px 0 0 !important;text-align:center}
+    .form-note a{color:var(--navy-2)}
 
-    .pill{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:8px 12px;
-      border-radius:999px;
-      background: rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.10);
-      color: var(--muted);
-      font-size:12px;
-    }
-    .dot{width:8px; height:8px; border-radius:50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(52,211,153,.14);}
+    /* Números de confiança */
+    .trust{position:relative;z-index:2;margin-top:-62px}
+    .trust .box{background:#fff;border-radius:20px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);padding:8px}
+    .trust .item{padding:18px 20px;display:flex;gap:14px;align-items:center}
+    .trust .item + .item{border-left:1px solid var(--line)}
+    .trust .ico{width:46px;height:46px;border-radius:12px;background:var(--pink-soft);color:var(--pink);display:flex;align-items:center;justify-content:center;flex:none}
+    .trust .ico svg{width:24px;height:24px}
+    .trust b{display:block;font-size:20px;color:var(--navy);line-height:1.15}
+    .trust span{font-size:13px;color:var(--muted);font-weight:600}
 
-    .hero{padding: 42px 0 18px;}
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 26px;
-      align-items:stretch;
-    }
-    @media (max-width: 980px){
-      .hero-grid{grid-template-columns: 1fr; gap: 18px;}
-      .actions{min-width:auto}
-      nav{display:none}
-    }
+    /* Seções */
+    section.block{padding:84px 0}
+    .head{text-align:center;max-width:680px;margin:0 auto 40px}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+    .head h2{font-size:36px;line-height:1.15;margin:8px 0 10px;color:var(--navy);letter-spacing:-.5px}
+    .head p{margin:0;color:var(--muted);font-size:17px}
 
-    .hero-left{
-      padding: 24px;
-      border-radius: var(--radius2);
-      border: 1px solid rgba(255,255,255,.10);
-      background:
-        radial-gradient(600px 260px at 30% 10%, rgba(255,45,134,.20), transparent 60%),
-        radial-gradient(600px 280px at 80% 10%, rgba(45,60,255,.18), transparent 60%),
-        rgba(255,255,255,.04);
-      box-shadow: var(--shadow);
-      position:relative;
-      overflow:hidden;
-    }
-    .hero h1{
-      margin: 14px 0 10px;
-      font-size: clamp(30px, 4.2vw, 54px);
-      letter-spacing: -0.8px;
-      line-height: 1.05;
-    }
-    .hero p{
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.55;
-      max-width: 56ch;
-    }
-    .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-top: 14px;}
-    .mini{margin-top: 18px; display:flex; gap:10px; flex-wrap:wrap;}
-    .mini .chip{
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.10);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .mini .chip b{color: var(--text)}
+    /* Motos */
+    .city-toggle{display:flex;justify-content:center;margin:-10px 0 30px}
+    .city-toggle .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}
+    .city-toggle button{border:0;background:none;padding:10px 22px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;font-family:inherit}
+    .city-toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+    .bikes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .bike{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+    .bike:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+    .bike .pic{height:150px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(160deg,#eef0fb,#f8f0f6)}
+    .bike .pic svg{width:76%;height:auto}
+    .bike .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--navy);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+    .bike .body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+    .bike h3{margin:0;font-size:19px;color:var(--navy)}
+    .bike h3 small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+    .prices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .price{padding:10px 12px;border-radius:10px;background:var(--bg)}
+    .price span{display:block;font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+    .price b{display:block;font-size:21px;color:var(--text);line-height:1.2;margin-top:2px}
+    .price b em{font-style:normal}
+    .price small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+    .price.main{background:var(--pink-soft)}
+    .price.main b{color:var(--pink-dark)}
+    .deposit em{font-style:normal}
+    .deposit{font-size:13px;color:var(--muted)}
+    .bike .btn{margin-top:auto;width:100%;padding:12px}
+    .fine{text-align:center;color:var(--muted);font-size:13px;margin:24px auto 0;max-width:720px}
 
-    .hero-right{
-      padding: 20px;
-      border-radius: var(--radius2);
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
-      box-shadow: var(--shadow);
-    }
-    .card-title{font-weight:900; margin: 6px 0 2px; letter-spacing:.2px}
-    .card-sub{color: var(--muted); font-size: 13px; line-height:1.45; margin:0 0 14px;}
-    .form{display:grid; gap:10px; margin-top: 10px;}
-    .field{display:flex; flex-direction:column; gap:6px;}
-    label{font-size:12px; color: var(--muted);}
-    input, select{
-      width:100%;
-      padding: 12px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.18);
-      color: var(--text);
-      outline:none;
-    }
-    input:focus, select:focus{border-color: rgba(255,45,134,.55); box-shadow: 0 0 0 4px rgba(255,45,134,.14);}
-    .helper{font-size:12px; color: rgba(245,247,255,.62); margin-top: 8px;}
+    /* Como funciona */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+    .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+    .step .n{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+    .step h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+    .step p{margin:0;color:var(--muted);font-size:15px}
 
-    .section{padding: 34px 0;}
-    .section h2{margin:0 0 8px; font-size: 24px; letter-spacing:-.3px;}
-    .section p.lead{margin:0 0 18px; color: var(--muted); line-height:1.6; max-width: 75ch;}
+    /* Planos */
+    .plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;margin:0 auto}
+    .plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;position:relative}
+    .plan.featured{border:2px solid var(--pink);box-shadow:0 20px 40px rgba(229,48,127,.12)}
+    .badge{position:absolute;top:-13px;right:24px;background:var(--pink);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+    .plan h3{margin:0;font-size:22px;color:var(--navy)}
+    .plan .sub{margin:4px 0 20px;color:var(--muted)}
+    .plan ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:11px}
+    .plan li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+    .plan li svg{width:20px;height:20px;flex:none;color:var(--green);margin-top:1px}
+    .plan li.no svg{color:#b4b8cc}
+    .plan .btn{width:100%}
 
-    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;}
-    @media (max-width: 920px){.grid-3{grid-template-columns: 1fr;}}
-    .box{
-      padding: 18px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
-    }
-    .box .kicker{display:flex; align-items:center; gap:10px; font-weight:800; margin:0 0 6px;}
-    .icon{
-      width:34px; height:34px; border-radius: 12px;
-      display:grid; place-items:center;
-      background: linear-gradient(135deg, rgba(255,45,134,.22), rgba(45,60,255,.18));
-      border: 1px solid rgba(255,255,255,.12);
-    }
-    .box p{margin:0; color: var(--muted); line-height:1.55; font-size: 13.5px;}
+    /* Vantagens */
+    .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .perk{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;display:flex;gap:16px;align-items:flex-start}
+    .perk .ico{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex:none}
+    .perk .ico svg{width:24px;height:24px;color:#ff8cbd}
+    .perk h3{margin:0 0 4px;font-size:17px}
+    .perk p{margin:0;color:rgba(255,255,255,.75);font-size:14px}
 
-    .benefits{display:grid; grid-template-columns: repeat(6, 1fr); gap: 10px;}
-    @media (max-width: 1020px){.benefits{grid-template-columns: repeat(3, 1fr);}}
-    @media (max-width: 620px){.benefits{grid-template-columns: repeat(2, 1fr);}}
-    .benefit{
-      padding: 14px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.03);
-      display:flex; gap:10px;
-    }
-    .check{
-      width:22px; height:22px; border-radius:8px;
-      display:grid; place-items:center;
-      background: rgba(52,211,153,.14);
-      border: 1px solid rgba(52,211,153,.35);
-      flex: 0 0 auto;
-    }
-    .benefit b{display:block; font-size:13px; margin-bottom:2px;}
-    .benefit span{font-size:12px; color: var(--muted); line-height:1.4}
+    /* Clientes */
+    .proof{background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+    .proof h2{margin:0 0 8px;font-size:30px;color:var(--navy);letter-spacing:-.4px}
+    .proof p{margin:0;color:var(--muted)}
+    .stars{display:flex;gap:3px;color:#f5b301;margin-bottom:10px}
+    .stars svg{width:22px;height:22px}
+    .proof .acts{display:flex;flex-direction:column;gap:12px}
 
-    .plans{display:grid; grid-template-columns: 1fr 1fr; gap: 14px;}
-    @media (max-width: 920px){.plans{grid-template-columns: 1fr;}}
-    .plan{
-      padding: 20px;
-      border-radius: var(--radius2);
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
-      position:relative;
-      overflow:hidden;
-    }
-    .plan.featured{
-      border-color: rgba(255,45,134,.40);
-      background:
-        radial-gradient(700px 320px at 30% 0%, rgba(255,45,134,.22), transparent 60%),
-        rgba(255,255,255,.04);
-    }
-    .badge{
-      position:absolute; top:14px; right:14px;
-      font-size:11px; font-weight:900;
-      padding:8px 10px;
-      border-radius:999px;
-      border:1px solid rgba(255,45,134,.45);
-      background: rgba(255,45,134,.14);
-    }
-    .plan h3{margin:0 0 6px; font-size:18px}
-    .plan p{margin:0 0 14px; color: var(--muted); line-height:1.55}
-    .ul{margin: 0 0 14px; padding: 0; list-style:none; display:grid; gap:8px;}
-    .ul li{display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.45}
-    .ul li .bullet{margin-top:2px; width:18px; height:18px; border-radius:7px; display:grid; place-items:center; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12)}
-    .plan .foot{display:flex; gap:10px; flex-wrap:wrap}
+    /* Dúvidas */
+    .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px}
+    .faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16px;color:var(--navy);display:flex;justify-content:space-between;gap:16px;align-items:center}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--pink);font-weight:400}
+    .faq details[open] summary::after{content:"–"}
+    .faq details p{margin:0 0 18px;color:var(--muted)}
 
-    .testimonials{display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;}
-    @media (max-width: 920px){.testimonials{grid-template-columns: 1fr;}}
-    .t{
-      padding: 18px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.03);
-    }
-    .t .stars{letter-spacing:2px; font-size:12px;}
-    .t p{margin:10px 0 10px; color: var(--muted); line-height:1.6}
-    .t .who{display:flex; align-items:center; gap:10px;}
-    .avatar{
-      width:36px; height:36px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255,45,134,.18), rgba(45,60,255,.16));
-      border: 1px solid rgba(255,255,255,.12);
-    }
-    .who b{font-size:13px}
-    .who span{display:block; font-size:12px; color: var(--muted); margin-top:2px}
+    /* Lojas */
+    .stores{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .store{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+    .store .map{height:150px;background:linear-gradient(135deg,#e7e9f7,#f3e8f0);position:relative;overflow:hidden}
+    .store .map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(29,26,92,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(29,26,92,.06) 2px,transparent 2px);background-size:38px 38px}
+    .store .map svg{position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-70%);color:var(--pink);filter:drop-shadow(0 6px 10px rgba(229,48,127,.35))}
+    .store .body{padding:22px 24px}
+    .store h3{margin:0 0 6px;font-size:20px;color:var(--navy)}
+    .store p{margin:0 0 16px;color:var(--muted)}
+    .store .acts{display:flex;gap:10px;flex-wrap:wrap}
+    .store .btn{padding:11px 16px;font-size:14px}
 
-    .final{padding: 28px 0 48px;}
-    .cta{
-      padding: 24px;
-      border-radius: var(--radius2);
-      border: 1px solid rgba(255,255,255,.10);
-      background:
-        radial-gradient(800px 320px at 50% 0%, rgba(45,60,255,.22), transparent 60%),
-        radial-gradient(700px 300px at 20% 10%, rgba(255,45,134,.18), transparent 60%),
-        rgba(255,255,255,.04);
-      box-shadow: var(--shadow);
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:16px;
-      flex-wrap:wrap;
-    }
-    .cta h2{margin:0; font-size: 22px;}
-    .cta p{margin:6px 0 0; color: var(--muted); max-width: 64ch; line-height:1.55}
-    .cta .right{display:flex; gap:10px; flex-wrap:wrap}
+    /* Chamada final */
+    .final{background:linear-gradient(120deg,var(--pink),#b81d63);color:#fff;border-radius:24px;padding:46px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .final h2{margin:0 0 6px;font-size:32px;letter-spacing:-.4px}
+    .final p{margin:0;color:rgba(255,255,255,.88);font-size:17px}
 
-    footer{
-      padding: 22px 0 34px;
-      border-top: 1px solid rgba(255,255,255,.08);
-      background: rgba(0,0,0,.14);
-    }
-    footer .footgrid{
-      display:flex; align-items:flex-start; justify-content:space-between;
-      gap:14px; flex-wrap:wrap;
-    }
-    .legal{color: var(--muted); font-size:12px; line-height:1.6}
-    .links{display:flex; gap:12px; flex-wrap:wrap;}
-    .links a{
-      font-size:12px; color: var(--muted);
-      padding:8px 10px; border-radius:999px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.03);
-    }
-    .links a:hover{color: var(--text); border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.06);}
+    /* Rodapé */
+    footer{background:var(--navy-dark);color:rgba(255,255,255,.75);padding:56px 0 28px;margin-top:84px;font-size:14px}
+    footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+    footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+    footer a{text-decoration:none;display:block;margin-bottom:8px}
+    footer a:hover{color:#fff}
+    footer .brand b{color:#fff}
+    footer .brand small{color:rgba(255,255,255,.6)}
+    footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
 
-    .wa-fab{
-      position:fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 50;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding: 12px 14px;
-      border-radius: 999px;
-      background: rgba(16,185,129,.16);
-      border: 1px solid rgba(16,185,129,.42);
-      box-shadow: 0 18px 60px rgba(0,0,0,.45);
-      cursor:pointer;
-      transition: transform .12s ease, background .12s ease, border-color .12s ease;
-    }
-    .wa-fab:hover{transform: translateY(-2px); background: rgba(16,185,129,.22); border-color: rgba(16,185,129,.58);}
-    .wa-ic{
-      width:34px; height:34px; border-radius: 14px;
-      display:grid; place-items:center;
-      background: rgba(16,185,129,.20);
-      border: 1px solid rgba(16,185,129,.35);
-    }
-    .wa-fab b{font-size:13px}
-    .wa-fab span{font-size:12px; color: rgba(245,247,255,.75); display:block; margin-top:1px}
+    .wa-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(31,170,89,.45);text-decoration:none}
+    .wa-fab svg{width:30px;height:30px}
 
-    .hide-sm{display:inline}
-    @media (max-width: 520px){
-      .hide-sm{display:none}
-      .brand .tag{display:none}
+    /* Celular */
+    @media (max-width:1000px){
+      .nav,.top-actions .hide-sm{display:none}
+      .menu-btn{display:inline-flex}
+      .hero .grid{grid-template-columns:1fr;gap:32px}
+      .hero h1{font-size:38px}
+      .bikes{grid-template-columns:repeat(2,1fr)}
+      .trust .box{grid-template-columns:repeat(2,1fr)}
+      .trust .item:nth-child(3){border-left:0}
+      .trust .item:nth-child(n+3){border-top:1px solid var(--line)}
+      footer .cols{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:680px){
+      .container{padding:0 16px}
+      .topbar .inner{height:62px}
+      .brand small{display:none}
+      .top-actions .btn{padding:9px 12px}
+      .hero{padding:36px 0 96px}
+      .hero h1{font-size:32px;letter-spacing:-.5px}
+      .hero p.lead{font-size:17px}
+      .hero .ctas .btn{flex:1}
+      .checks{gap:8px 16px;font-size:13px}
+      .form-card{padding:20px}
+      .field-row{grid-template-columns:1fr}
+      section.block{padding:60px 0}
+      .head h2{font-size:28px}
+      .bikes,.steps,.plans,.perks,.stores{grid-template-columns:1fr}
+      .trust .item{padding:14px 12px;gap:10px}
+      .trust .ico{width:38px;height:38px}
+      .trust b{font-size:17px}
+      .proof{grid-template-columns:1fr;padding:26px}
+      .final{flex-direction:column;align-items:flex-start;padding:30px}
+      .final h2{font-size:26px}
+      footer .cols{grid-template-columns:1fr}
     }
   </style>
 </head>
-
 <body>
+
+  <!-- Desenhos usados mais de uma vez -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.13c-.24.69-1.42 1.32-1.96 1.37-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.56.34.07.12.07.69-.17 1.37z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 010 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></g></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 9.5L5 4h14l1.5 5.5"/><path d="M3.5 9.5a2.8 2.8 0 005.6 0 2.8 2.8 0 005.8 0 2.8 2.8 0 005.6 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></g></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S10.5 3.5 8 4.2C6 4.8 7 8 12 8zm0 0s1.5-4.5 4-3.8C18 4.8 17 8 12 8z"/></g></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/></g></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></g></symbol>
+
+      <!-- Ilustração da moto (trocar por foto real de cada modelo) -->
+      <symbol id="moto" viewBox="0 0 220 130">
+        <ellipse cx="110" cy="122" rx="92" ry="5" fill="#1d1a5c" opacity=".08"/>
+        <circle cx="50" cy="92" r="27" fill="none" stroke="#1d1a5c" stroke-width="8"/>
+        <circle cx="50" cy="92" r="6" fill="#1d1a5c"/>
+        <circle cx="172" cy="92" r="27" fill="none" stroke="#1d1a5c" stroke-width="8"/>
+        <circle cx="172" cy="92" r="6" fill="#1d1a5c"/>
+        <path d="M50 92 L100 84" stroke="#1d1a5c" stroke-width="7" stroke-linecap="round"/>
+        <path d="M172 92 L150 36" stroke="#1d1a5c" stroke-width="7" stroke-linecap="round"/>
+        <path d="M138 30 h20" stroke="#1d1a5c" stroke-width="6" stroke-linecap="round"/>
+        <path d="M150 64 q22 -6 36 14" fill="none" stroke="var(--c, #e5307f)" stroke-width="6" stroke-linecap="round"/>
+        <rect x="86" y="66" width="40" height="26" rx="6" fill="#3a3f63"/>
+        <path d="M74 92 L28 88" stroke="#9aa0b8" stroke-width="6" stroke-linecap="round"/>
+        <path d="M98 56 Q116 38 142 44 L148 60 L102 64 Z" fill="var(--c, #e5307f)"/>
+        <path d="M44 58 L100 56 L102 66 L58 68 Q46 68 44 58 Z" fill="#1d1a5c"/>
+        <path d="M22 60 L46 57" stroke="var(--c, #e5307f)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="152" cy="46" r="6" fill="#ffd166"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <header class="topbar">
-    <div class="container">
-      <div class="inner">
-        <div class="brand">
-          <!-- Coloque sua logo aqui: salve como logo-lug.png -->
-          <img alt="Logo LUG" src="logo-lug.png" />
-          <div>
-            <div class="name">Lug Motos</div>
-            <div class="tag">Aluguel de Motos</div>
-          </div>
-        </div>
-
-        <nav>
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#beneficios">Benefícios</a>
-          <a href="#planos">Planos</a>
-          <a href="#depoimentos">Depoimentos</a>
-        </nav>
-
-        <div class="actions">
-          <button class="btn small" data-scroll="#lead">Simular</button>
-          <button class="btn primary" data-scroll="#lead">Quero minha moto</button>
-        </div>
+    <div class="container inner">
+      <a class="brand" href="#inicio" aria-label="LUG Motos, início">
+        <img src="/img/logo-lug.png" alt="" width="42" height="42" />
+        <div><b>LUG Motos</b><small>Aluguel de motos</small></div>
+      </a>
+      <nav class="nav" aria-label="Menu">
+        <a href="#motos">Motos e valores</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#lojas">Lojas</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn btn-ghost hide-sm" href="https://app.lugmotos.com" rel="noopener">
+          <svg><use href="#i-user"/></svg>Área do cliente
+        </a>
+        <a class="btn btn-green" href="#" data-wa="Olá! Vim pelo site e quero saber sobre o aluguel de motos da LUG.">
+          <svg><use href="#i-wa"/></svg><span>WhatsApp</span>
+        </a>
+        <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu do celular">
+      <a href="#motos">Motos e valores</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#lojas">Lojas</a>
+      <a href="https://app.lugmotos.com" rel="noopener">Área do cliente</a>
+    </nav>
   </header>
 
-  <main class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <section class="hero-left">
-          <span class="pill"><span class="dot"></span> Aprovação rápida • Pagamento semanal • Opção de compra</span>
-
-          <h1>Comece a trabalhar de moto <span style="color:var(--pink)">ainda esta semana</span>.</h1>
-
-          <p>
-            Alugue sua moto e <b>fique com ela no final do contrato</b>.
-            <br class="hide-sm" />
-            </b>Sem análise de crédito.</b> Direto e simples.
-          </p>
-
-          <div class="hero-ctas">
-            <button class="btn primary" data-scroll="#lead">Quero minha moto agora</button>
-            <button class="btn" data-scroll="#planos">Ver planos</button>
+  <main id="inicio">
+    <section class="hero">
+      <div class="container grid">
+        <div>
+          <span class="pill"><i></i>Fortaleza e Sobral · contrato 100% digital</span>
+          <h1>Sua moto para trabalhar, <span>com pagamento semanal.</span></h1>
+          <p class="lead">Alugue e comece a rodar. No plano com opção de compra, ao fim do contrato a moto fica com você.</p>
+          <div class="ctas">
+            <a class="btn btn-pink" href="#motos">Ver motos e valores</a>
+            <a class="btn btn-outline-light" href="#" data-wa="Olá! Vim pelo site e quero alugar uma moto na LUG.">
+              <svg><use href="#i-wa"/></svg>Falar no WhatsApp
+            </a>
           </div>
+          <ul class="checks">
+            <li><svg><use href="#i-check"/></svg>IPVA e licenciamento por nossa conta</li>
+            <li><svg><use href="#i-check"/></svg>Proteção contra roubo, furto e batida</li>
+            <li><svg><use href="#i-check"/></svg>Sem limite de km</li>
+          </ul>
+        </div>
 
-          <div class="mini">
-            <div class="chip"><b>Sem burocracia</b><br/>Assinatura digital</div>
-            <div class="chip"><b>Suporte completo</b><br/>Equipe preparada</div>
-            <div class="chip"><b>Foco em renda</b><br/>Você rodando rápido</div>
-          </div>
-        </section>
-
-        <aside class="hero-right" id="lead">
-          <div class="card-title">Receba sua proposta no WhatsApp</div>
-          <div class="card-sub">Preencha abaixo e te enviamos as opções disponíveis.</div>
-
-          <form class="form" id="leadForm">
+        <aside class="form-card" id="proposta" aria-labelledby="form-title">
+          <h2 id="form-title">Receba sua proposta</h2>
+          <p>Preencha e continue a conversa com a nossa equipe no WhatsApp.</p>
+          <form id="leadForm" novalidate>
             <div class="field">
               <label for="nome">Nome</label>
-              <input id="nome" name="nome" placeholder="Seu nome" required />
+              <input id="nome" name="nome" autocomplete="name" placeholder="Seu nome completo" required />
             </div>
             <div class="field">
-              <label for="whats">Seu WhatsApp</label>
-              <input id="whats" name="whats" inputmode="numeric" placeholder="(85) 9xxxx-xxxx" required />
+              <label for="whats">WhatsApp</label>
+              <input id="whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 9 0000-0000" required />
             </div>
-            <div class="field">
-              <label for="cidade">Cidade</label>
-              <input id="cidade" name="cidade" placeholder="Fortaleza, Caucaia..." required />
+            <div class="field-row">
+              <div class="field">
+                <label for="cidade">Cidade</label>
+                <select id="cidade" name="cidade" required>
+                  <option value="Fortaleza">Fortaleza</option>
+                  <option value="Sobral">Sobral</option>
+                  <option value="Outra cidade">Outra cidade</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="plano">Plano</label>
+                <select id="plano" name="plano">
+                  <option value="Quero entender os dois">Ainda não sei</option>
+                  <option value="Aluguel">Aluguel</option>
+                  <option value="Opção de compra">Opção de compra</option>
+                </select>
+              </div>
             </div>
-            <div class="field">
-              <label for="plano">Plano de interesse</label>
-              <select id="plano" name="plano" required>
-                <option value="" disabled selected>Selecione</option>
-                <option>Aluguel Tradicional</option>
-                <option>Aluguel com Opção de Compra</option>
-                <option>Quero entender os dois</option>
-              </select>
-            </div>
-
-            <button class="btn primary" type="submit">Receber minha proposta</button>
-            <div class="helper">Ao enviar, abriremos o WhatsApp com uma mensagem pronta.</div>
+            <button class="btn btn-pink" type="submit">Receber proposta no WhatsApp</button>
+            <p class="form-note">Seus dados servem só para o atendimento. <a href="/privacidade.html">Política de privacidade</a></p>
           </form>
         </aside>
       </div>
-    </div>
-  </main>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <h2>Pare de perder dinheiro esperando aprovação de crédito.</h2>
-      <p class="lead">
-        Na LUG, você paga semanalmente e já sai trabalhando.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" id="como-funciona">
-    <div class="container">
-      <h2>Como funciona</h2>
-      <p class="lead">3 passos simples para você sair do zero e começar a faturar.</p>
-
-      <div class="grid-3">
-        <div class="box">
-          <div class="kicker"><span class="icon">1</span> Escolha sua moto</div>
-          <p>Você informa a moto de sua preferência. Te mostramos as opções e condições disponíveis.</p>
-        </div>
-        <div class="box">
-          <div class="kicker"><span class="icon">2</span> Envio da documentação</div>
-          <p>Precisamos apenas da Cnh digital e comprovante de endereço.</p>
-        </div>
-        <div class="box">
-          <div class="kicker"><span class="icon">3</span> Comece a rodar</div>
-          <p>Assine o contrato digitalmente, efetue o pagamento inicial e retire a moto.</p>
-        </div>
+    <div class="container trust" aria-label="Por que confiar na LUG">
+      <div class="box">
+        <div class="item"><div class="ico"><svg><use href="#i-users"/></svg></div><div><b>+230 clientes</b><span>rodando com a LUG</span></div></div>
+        <div class="item"><div class="ico"><svg><use href="#i-store"/></svg></div><div><b>2 lojas</b><span>Fortaleza e Sobral</span></div></div>
+        <div class="item"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><b>IPVA e licenciamento</b><span>por nossa conta</span></div></div>
+        <div class="item"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><b>100% digital</b><span>contrato assinado no celular</span></div></div>
       </div>
     </div>
-  </section>
 
-  <section class="section" id="beneficios">
-    <div class="container">
-      <h2>Por que a LUG?</h2>
-      <p class="lead">Feito para quem precisa de moto para trabalhar, sem travas e sem dor de cabeça.</p>
-
-      <div class="benefits">
-        <div class="benefit"><div class="check">✓</div><div><b>Pagamento inicial reduzido</b><span>Pague apenas o caução + semana  para iniciar.</span></div></div>
-        <div class="benefit"><div class="check">✓</div><div><b>Atendimento rápido</b><span>Suporte ao locatário.</span></div></div>
-        <div class="benefit"><div class="check">✓</div><div><b>Seguro total incluso</b><span>Mais segurança para rodar.</span></div></div>
-        <div class="benefit"><div class="check">✓</div><div><b>Pagamento semanal</b><span>Fácil de encaixar no seu caixa.</span></div></div>
-        <div class="benefit"><div class="check">✓</div><div><b>Opção de compra</b><span>Concluindo o contrato a moto fica pra você.</span></div></div>
-        <div class="benefit"><div class="check">✓</div><div><b>Rápido e direto</b><span>Sem burocracia bancária tradicional.</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="planos">
-    <div class="container">
-      <h2>Planos</h2>
-      <p class="lead">Escolha o plano que combina com seu objetivo: só rodar ou rodar e ficar com a moto.</p>
-
-      <div class="plans">
-        <div class="plan">
-          <h3>Plano Aluguel Tradicional</h3>
-          <p>Ideal para quem quer trabalhar com previsibilidade e suporte completo.</p>
-
-          <ul class="ul">
-            <li><span class="bullet">✓</span> Moto para rodar</li>
-            <li><span class="bullet">✓</span> Pagamento semanal</li>
-            <li><span class="bullet">✓</span> Manutenção inclusa (conforme contrato)</li>
-            <li><span class="bullet">✓</span> Proteção veicular (conforme contrato)</li>
-          </ul>
-
-          <div class="foot">
-            <button class="btn" data-plan="Aluguel Tradicional" data-scroll="#lead">Simular este plano</button>
-            <button class="btn primary" data-plan="Aluguel Tradicional">Quero esse plano</button>
+    <section class="block" id="motos">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Motos e valores</span>
+          <h2>Escolha a moto que combina com o seu trabalho</h2>
+          <p>Valores por semana. <span id="retirada">Para retirar a moto em Fortaleza: caução + primeira semana.</span></p>
+        </div>
+        <div class="city-toggle">
+          <div class="seg" role="group" aria-label="Escolha a cidade">
+            <button type="button" data-city="fortaleza" aria-pressed="true">Fortaleza</button>
+            <button type="button" data-city="sobral" aria-pressed="false">Sobral</button>
           </div>
         </div>
+        <div class="bikes">
+          <article class="bike" data-bike="start">
+            <div class="pic" style="--c:#e5307f"><span class="tag">Mais econômica</span><svg viewBox="0 0 220 130" aria-hidden="true"><use href="#moto"/></svg></div>
+            <div class="body">
+              <h3>Honda CG 160 Start<small>Ideal para entregas na cidade</small></h3>
+              <div class="prices">
+                <div class="price main"><span>Aluguel</span><b>R$ <em data-v="aluguel">280</em></b><small>por semana</small></div>
+                <div class="price"><span>Opção de compra</span><b>R$ <em data-v="compra">330</em></b><small>por semana</small></div>
+              </div>
+              <div class="deposit">Caução de R$ <em data-v="caucao">500</em> · valores a partir de</div>
+              <a class="btn btn-ghost" href="#" data-wa-bike="Honda CG 160 Start">Quero esta moto</a>
+            </div>
+          </article>
+          <article class="bike" data-bike="fan">
+            <div class="pic" style="--c:#2a2580"><svg viewBox="0 0 220 130" aria-hidden="true"><use href="#moto"/></svg></div>
+            <div class="body">
+              <h3>Honda CG 160 Fan<small>Equilíbrio entre preço e conforto</small></h3>
+              <div class="prices">
+                <div class="price main"><span>Aluguel</span><b>R$ <em data-v="aluguel">320</em></b><small>por semana</small></div>
+                <div class="price"><span>Opção de compra</span><b>R$ <em data-v="compra">370</em></b><small>por semana</small></div>
+              </div>
+              <div class="deposit">Caução de R$ <em data-v="caucao">500</em> · valores a partir de</div>
+              <a class="btn btn-ghost" href="#" data-wa-bike="Honda CG 160 Fan">Quero esta moto</a>
+            </div>
+          </article>
+          <article class="bike" data-bike="titan">
+            <div class="pic" style="--c:#c81f68"><svg viewBox="0 0 220 130" aria-hidden="true"><use href="#moto"/></svg></div>
+            <div class="body">
+              <h3>Honda CG 160 Titan<small>Mais acabamento para o dia a dia</small></h3>
+              <div class="prices">
+                <div class="price main"><span>Aluguel</span><b>R$ <em data-v="aluguel">370</em></b><small>por semana</small></div>
+                <div class="price"><span>Opção de compra</span><b>R$ <em data-v="compra">390</em></b><small>por semana</small></div>
+              </div>
+              <div class="deposit">Caução de R$ <em data-v="caucao">600</em> · valores a partir de</div>
+              <a class="btn btn-ghost" href="#" data-wa-bike="Honda CG 160 Titan">Quero esta moto</a>
+            </div>
+          </article>
+          <article class="bike" data-bike="bros">
+            <div class="pic" style="--c:#1faa59"><span class="tag">Encara qualquer rua</span><svg viewBox="0 0 220 130" aria-hidden="true"><use href="#moto"/></svg></div>
+            <div class="body">
+              <h3>Honda NXR 160 Bros<small>Também com freio ABS</small></h3>
+              <div class="prices">
+                <div class="price main"><span>Aluguel</span><b>R$ <em data-v="aluguel">380</em></b><small>por semana</small></div>
+                <div class="price"><span>Opção de compra</span><b>R$ <em data-v="compra">390</em></b><small>por semana</small></div>
+              </div>
+              <div class="deposit">Caução de R$ <em data-v="caucao">700</em> · valores a partir de</div>
+              <a class="btn btn-ghost" href="#" data-wa-bike="Honda NXR 160 Bros">Quero esta moto</a>
+            </div>
+          </article>
+        </div>
+        <p class="fine">Valores de referência, a partir de. O valor da opção de compra muda conforme o modelo, o ano e o prazo (de 2 a 4 anos; moto zero km até 3 anos). Modelos sujeitos à disponibilidade. A liberação depende da análise da seguradora e da assinatura do contrato.</p>
+      </div>
+    </section>
 
-        <div class="plan featured">
-          <div class="badge">Mais escolhido</div>
-          <h3>Plano Opção de Compra</h3>
-          <p>Perfeito para quem quer começar rápido e, no final, ficar com a moto.</p>
+    <section class="block" id="como-funciona" style="background:#fff">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Da conversa à moto na rua em 3 passos</h2>
+          <p>Tudo pelo WhatsApp e pelo celular. Você só vem à loja para retirar a moto.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Escolha a moto e o plano</h3><p>Fale com a nossa equipe no WhatsApp ou venha à loja. A gente mostra as motos disponíveis e os valores.</p></div>
+          <div class="step"><div class="n">2</div><h3>Envie seus documentos</h3><p>CNH e comprovante de endereço. A análise é feita pela seguradora e o resultado chega pelo WhatsApp.</p></div>
+          <div class="step"><div class="n">3</div><h3>Assine e retire a moto</h3><p>Assine o contrato pelo celular, pague a caução e a primeira semana (em Sobral, só a caução) e retire a moto na loja.</p></div>
+        </div>
+      </div>
+    </section>
 
-          <ul class="ul">
-            <li><span class="bullet">✓</span> Moto para rodar</li>
-            <li><span class="bullet">✓</span> Pagamento semanal</li>
-            <li><span class="bullet">✓</span> Condição para a moto ser sua no final</li>
-            <li><span class="bullet">✓</span> Processo simples e sem banco</li>
-          </ul>
+    <section class="block" id="planos">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Planos</span>
+          <h2>Só rodar ou rodar e ficar com a moto</h2>
+          <p>Os dois planos têm pagamento semanal, proteção e IPVA e licenciamento por nossa conta.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Aluguel</h3>
+            <p class="sub">Para quem quer trabalhar sem se preocupar com manutenção.</p>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Pagamento semanal</li>
+              <li><svg><use href="#i-check"/></svg>Manutenção por desgaste por nossa conta (pneus, relação, freios, peças e mão de obra)</li>
+              <li><svg><use href="#i-check"/></svg>IPVA e licenciamento por nossa conta</li>
+              <li><svg><use href="#i-check"/></svg>Proteção contra roubo, furto e batida*</li>
+              <li><svg><use href="#i-check"/></svg>Sem limite de km</li>
+              <li class="no"><svg><use href="#i-x"/></svg>A moto continua sendo da LUG</li>
+            </ul>
+            <a class="btn btn-ghost" href="#" data-wa="Olá! Vim pelo site e tenho interesse no plano de Aluguel. Pode me passar as opções?">Quero o aluguel</a>
+          </div>
+          <div class="plan featured">
+            <span class="badge">MAIS ESCOLHIDO</span>
+            <h3>Opção de compra</h3>
+            <p class="sub">Para quem quer começar a rodar e, no fim, ficar com a moto.</p>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Pagamento semanal, prazo de 2 a 4 anos</li>
+              <li><svg><use href="#i-check"/></svg>Terminou o contrato, a moto é sua, sem pagamento final</li>
+              <li><svg><use href="#i-check"/></svg>IPVA e licenciamento por nossa conta</li>
+              <li><svg><use href="#i-check"/></svg>Proteção contra roubo, furto e batida*</li>
+              <li><svg><use href="#i-check"/></svg>Sem limite de km e sem banco</li>
+              <li class="no"><svg><use href="#i-x"/></svg>Manutenção por sua conta</li>
+            </ul>
+            <a class="btn btn-pink" href="#" data-wa="Olá! Vim pelo site e tenho interesse no plano com Opção de Compra. Pode me passar as opções?">Quero a opção de compra</a>
+          </div>
+        </div>
+        <p class="fine">*Ao acionar a proteção da moto há franquia de 10% do valor FIPE; danos a terceiros cobertos até R$ 10.000. A troca de óleo (a cada 1.000 km) é por conta do cliente nos dois planos. Condições completas no contrato.</p>
+      </div>
+    </section>
 
-          <div class="foot">
-            <button class="btn" data-plan="Opção de Compra" data-scroll="#lead">Simular este plano</button>
-            <button class="btn primary" data-plan="Opção de Compra">Quero minha moto</button>
+    <section class="block" style="padding-top:0">
+      <div class="container perks">
+        <div class="perk"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><h3>Pode rodar em aplicativo</h3><p>iFood, 99 e outros apps de entrega e transporte.</p></div></div>
+        <div class="perk"><div class="ico"><svg><use href="#i-cal"/></svg></div><div><h3>Pagou adiantado, ganhou</h3><p>R$ 5 de desconto em cada semana paga adiantada.</p></div></div>
+        <div class="perk"><div class="ico"><svg><use href="#i-gift"/></svg></div><div><h3>Indique e ganhe R$ 100</h3><p>No Pix, quando a pessoa indicada fecha o contrato.</p></div></div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="container">
+        <div class="proof">
+          <div>
+            <div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+            <h2>Mais de 230 clientes rodando com a LUG</h2>
+            <p>Entregadores e motoristas de aplicativo em Fortaleza e Sobral. Veja o que eles dizem no Google e acompanhe as entregas de moto no nosso Instagram.</p>
+          </div>
+          <div class="acts">
+            <a class="btn btn-ghost" href="#" rel="noopener">Ver avaliações no Google</a>
+            <a class="btn btn-ghost" href="#" rel="noopener">Ver nosso Instagram</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="depoimentos">
-    <div class="container">
-      <h2>Quem roda com a LUG</h2>
-      <p class="lead">Prova social simples, direta e com cara de “vida real”.</p>
-
-      <div class="testimonials">
-        <div class="t">
-          <div class="stars">★★★★★</div>
-          <p>“Em poucos dias eu já tava rodando. Melhor que financiar e ficar esperando.”</p>
-          <div class="who"><div class="avatar"></div><div><b>Cliente LUG</b><span>Entregador</span></div></div>
+    <section class="block" id="duvidas" style="background:#fff">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Dúvidas</span>
+          <h2>Perguntas frequentes</h2>
         </div>
-        <div class="t">
-          <div class="stars">★★★★★</div>
-          <p>“Eu queria moto pra trabalhar sem entrada. A LUG resolveu e foi direto.”</p>
-          <div class="who"><div class="avatar"></div><div><b>Cliente LUG</b><span>Motorista de app</span></div></div>
-        </div>
-        <div class="t">
-          <div class="stars">★★★★★</div>
-          <p>“No plano de compra, você paga semanal e no final a moto vira sua. Top.”</p>
-          <div class="who"><div class="avatar"></div><div><b>Cliente LUG</b><span>Entregador</span></div></div>
+        <div class="faq">
+          <details open><summary>Preciso dar entrada?</summary><p>Em Fortaleza, para retirar a moto você paga a caução e a primeira semana. Em Sobral, só a caução: a primeira semana é paga na semana seguinte. Quando você devolve a moto, a caução é devolvida em até 20 dias úteis, descontados débitos e avarias.</p></details>
+          <details><summary>Tem tempo mínimo de contrato?</summary><p>No aluguel, o mínimo é de 12 semanas; depois o contrato renova sozinho, sem data para acabar. Quem devolve a moto antes do mínimo perde parte da caução, conforme o contrato.</p></details>
+          <details><summary>Tem análise de crédito?</summary><p>Sim. A LUG encaminha seus documentos para a seguradora, que faz a análise. Assim que o resultado sair, a nossa equipe avisa você pelo WhatsApp.</p></details>
+          <details><summary>Quais documentos eu preciso?</summary><p>CNH válida e comprovante de endereço. Pode mandar tudo pelo WhatsApp.</p></details>
+          <details><summary>Posso trabalhar com a moto em aplicativo?</summary><p>Pode. A moto pode ser usada no iFood, na 99 e em outros aplicativos.</p></details>
+          <details><summary>Tem limite de quilometragem?</summary><p>Não. A moto não tem limite de km.</p></details>
+          <details><summary>A moto tem seguro?</summary><p>Sim. A moto tem proteção contra roubo, furto e batida e cobre danos que você causar a terceiros até R$ 10.000. Ao acionar, há franquia de 10% do valor FIPE da moto.</p></details>
+          <details><summary>Quem paga IPVA, licenciamento e manutenção?</summary><p>IPVA e licenciamento são por conta da LUG. No aluguel, a manutenção por desgaste natural também é nossa; na opção de compra, a manutenção é sua. A troca de óleo é do cliente nos dois planos.</p></details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="final">
-    <div class="container">
-      <div class="cta">
+    <section class="block" id="lojas">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Lojas</span>
+          <h2>Venha conhecer a gente</h2>
+          <p>Uma loja em cada cidade. Atendimento também pelo WhatsApp (85) 99872-5140.</p>
+        </div>
+        <div class="stores">
+          <div class="store">
+            <div class="map"><svg><use href="#i-pin"/></svg></div>
+            <div class="body">
+              <h3>Fortaleza</h3>
+              <p>Rua Amélia Benebien, 515 — Papicu, Fortaleza – CE</p>
+              <div class="acts">
+                <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Rua+Am%C3%A9lia+Benebien%2C+515%2C+Papicu%2C+Fortaleza+CE" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Como chegar</a>
+                <a class="btn btn-green" href="#" data-wa="Olá! Vim pelo site e quero falar com a loja de Fortaleza."><svg><use href="#i-wa"/></svg>WhatsApp</a>
+              </div>
+            </div>
+          </div>
+          <div class="store">
+            <div class="map"><svg><use href="#i-pin"/></svg></div>
+            <div class="body">
+              <h3>Sobral</h3>
+              <p>Rua Tabelião Ildefonso Cavalcante, 455 A — Centro, Sobral – CE</p>
+              <div class="acts">
+                <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Rua+Tabeli%C3%A3o+Ildefonso+Cavalcante%2C+455+A%2C+Centro%2C+Sobral+CE" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Como chegar</a>
+                <a class="btn btn-green" href="#" data-wa="Olá! Vim pelo site e quero falar com a loja de Sobral."><svg><use href="#i-wa"/></svg>WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="final">
         <div>
-          <h2>Você não precisa ter moto para começar a ganhar dinheiro.</h2>
-          <p>Preencha o formulário e receba sua proposta no WhatsApp agora. Rápido e sem burocracia.</p>
+          <h2>Pronto para começar a rodar?</h2>
+          <p>Fale agora com a nossa equipe e receba as motos disponíveis.</p>
         </div>
-        <div class="right">
-          <button class="btn" data-scroll="#lead">Simular agora</button>
-          <button class="btn primary" data-scroll="#lead">Quero minha moto</button>
-        </div>
+        <a class="btn btn-light" href="#" data-wa="Olá! Vim pelo site e quero começar a rodar com a LUG."><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
     <div class="container">
-      <div class="footgrid">
-        <div class="legal">
-          <b style="color:var(--text)">LUG MOTOS LTDA</b><br/>
-          CNPJ: 52.496.496/0001-30<br/>
-          Todos os direitos reservados.
+      <div class="cols">
+        <div>
+          <a class="brand" href="#inicio"><img src="/img/logo-lug.png" alt="" width="42" height="42" /><div><b>LUG Motos</b><small>Aluguel de motos</small></div></a>
+          <p style="margin:14px 0 0">Aluguel e opção de compra de motos para quem trabalha sobre duas rodas.</p>
         </div>
-        <div class="links">
-          <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a>
-          <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>
-          <a href="#lead">Contato</a>
-          <a href="#" id="footerWhats">WhatsApp</a>
+        <div>
+          <h4>Site</h4>
+          <a href="#motos">Motos e valores</a>
+          <a href="#planos">Planos</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="https://app.lugmotos.com" rel="noopener">Área do cliente</a>
         </div>
+        <div>
+          <h4>Lojas</h4>
+          <a href="#lojas">Fortaleza — Papicu</a>
+          <a href="#lojas">Sobral — Centro</a>
+          <a href="#" data-wa="Olá! Vim pelo site e quero falar com a LUG.">(85) 99872-5140</a>
+        </div>
+        <div>
+          <h4>Redes</h4>
+          <a href="#" rel="noopener">Instagram</a>
+          <a href="#" rel="noopener">Google</a>
+        </div>
+      </div>
+      <div class="legal">
+        <span>LUG MOTOS LTDA · CNPJ 52.496.496/0001-30</span>
+        <span><a href="/termos.html" style="display:inline">Termos de uso</a> · <a href="/privacidade.html" style="display:inline">Política de privacidade</a></span>
       </div>
     </div>
   </footer>
 
-  <div class="wa-fab" id="waFab" role="button" aria-label="Falar no WhatsApp">
-    <div class="wa-ic">🟢</div>
-    <div>
-      <b>Falar no WhatsApp</b>
-      <span>Responder rápido</span>
-    </div>
-  </div>
+  <a class="wa-fab" href="#" data-wa="Olá! Vim pelo site e quero alugar uma moto na LUG." aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
   <script>
-    // WhatsApp da LUG (já configurado)
-    const WHATS_NUMBER = "5585998725140";
-    const WA_BASE = "https://wa.me/";
+    // WhatsApp oficial da LUG
+    var WHATS = "5585998725140";
 
-    function waLink(message){
-      const text = encodeURIComponent(message);
-      return `${WA_BASE}${WHATS_NUMBER}?text=${text}`;
+    // Valores de referência por cidade (a partir de, por semana) — LUGAP em 22/12/2026.
+    // Próxima etapa: ler estes valores direto do LUGAP (mesma fonte da Luna).
+    var VALORES = {
+      fortaleza: { start:[280,330,500], fan:[320,370,500], titan:[370,390,600], bros:[380,390,700] },
+      sobral:    { start:[260,310,500], fan:[300,340,500], titan:[350,340,600], bros:[360,370,700] }
+    };
+    var RETIRADA = {
+      fortaleza: "Para retirar a moto em Fortaleza: caução + primeira semana.",
+      sobral: "Para retirar a moto em Sobral: só a caução. A primeira semana é paga na semana seguinte."
+    };
+    var cidadeAtual = "fortaleza";
+
+    // Origem do anúncio (utm_*), para a nossa equipe saber de onde veio o contato
+    var params = new URLSearchParams(location.search);
+    var origem = params.get("utm_campaign") || params.get("utm_source") || "";
+
+    function abrirWhats(msg){
+      if (origem) msg += "\n(Origem: " + origem + ")";
+      window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     }
 
-    // Scroll suave
-    document.querySelectorAll("[data-scroll]").forEach(btn=>{
-      btn.addEventListener("click", ()=>{
-        const sel = btn.getAttribute("data-scroll");
-        const el = document.querySelector(sel);
-        if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    document.querySelectorAll("[data-wa]").forEach(function(el){
+      el.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(el.getAttribute("data-wa"));
+      el.addEventListener("click", function(e){ e.preventDefault(); abrirWhats(el.getAttribute("data-wa")); });
+    });
+
+    function msgMoto(el){
+      var cidade = cidadeAtual === "sobral" ? "Sobral" : "Fortaleza";
+      return "Olá! Vim pelo site e tenho interesse na " + el.getAttribute("data-wa-bike") + " em " + cidade + ". Pode me passar as opções?";
+    }
+    document.querySelectorAll("[data-wa-bike]").forEach(function(el){
+      el.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msgMoto(el));
+      el.addEventListener("click", function(e){ e.preventDefault(); abrirWhats(msgMoto(el)); });
+    });
+
+    // Troca de cidade nos valores
+    document.querySelectorAll("[data-city]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        cidadeAtual = btn.getAttribute("data-city");
+        document.querySelectorAll("[data-city]").forEach(function(b){ b.setAttribute("aria-pressed", String(b === btn)); });
+        document.getElementById("retirada").textContent = RETIRADA[cidadeAtual];
+        document.querySelectorAll("[data-bike]").forEach(function(card){
+          var v = VALORES[cidadeAtual][card.getAttribute("data-bike")];
+          card.querySelector('[data-v="aluguel"]').textContent = v[0];
+          card.querySelector('[data-v="compra"]').textContent = v[1];
+          card.querySelector('[data-v="caucao"]').textContent = v[2];
+        });
       });
     });
 
-    // Botões de plano
-    document.querySelectorAll("[data-plan]").forEach(btn=>{
-      btn.addEventListener("click", ()=>{
-        const plan = btn.getAttribute("data-plan");
-
-        const select = document.getElementById("plano");
-        if(select){
-          const opts = Array.from(select.options);
-          const found = opts.find(o => o.text.includes(plan));
-          if(found) select.value = found.text;
-        }
-
-        if(!btn.hasAttribute("data-scroll")){
-          const msg = `Olá! Quero alugar uma moto na LUG. Tenho interesse no plano: ${plan}. Pode me passar as opções e condições?`;
-          window.open(waLink(msg), "_blank");
-        }
+    // Formulário: abre o WhatsApp com a mensagem pronta.
+    // Próxima etapa: gravar o contato no CRM antes de abrir (o contato não se perde se a pessoa desistir).
+    document.getElementById("leadForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var nome = document.getElementById("nome");
+      var whats = document.getElementById("whats");
+      var ok = true;
+      [nome, whats].forEach(function(f){
+        var vazio = !f.value.trim() || (f === whats && f.value.replace(/\D/g, "").length < 10);
+        f.style.borderColor = vazio ? "#e5307f" : "";
+        if (vazio) ok = false;
       });
+      if (!ok) return;
+      var msg = "Olá! Meu nome é " + nome.value.trim() + ".\n" +
+        "Meu WhatsApp: " + whats.value.trim() + "\n" +
+        "Cidade: " + document.getElementById("cidade").value + "\n" +
+        "Plano: " + document.getElementById("plano").value + "\n\n" +
+        "Vim pelo site e quero saber as motos disponíveis e os valores.";
+      abrirWhats(msg);
     });
 
-    // Form abre WhatsApp com lead
-    document.getElementById("leadForm").addEventListener("submit", (e)=>{
-      e.preventDefault();
-      const nome = document.getElementById("nome").value.trim();
-      const whats = document.getElementById("whats").value.trim();
-      const cidade = document.getElementById("cidade").value.trim();
-      const plano = document.getElementById("plano").value;
-
-      const msg =
-`Olá! Meu nome é ${nome}.
-Meu WhatsApp: ${whats}
-Cidade: ${cidade}
-Tenho interesse em: ${plano}
-
-Gostaria de saber os planos e as opções de motos disponíveis.`;
-
-      window.open(waLink(msg), "_blank");
+    // Menu do celular
+    var menuBtn = document.querySelector(".menu-btn");
+    var mobileNav = document.getElementById("mobileNav");
+    menuBtn.addEventListener("click", function(){
+      var aberto = mobileNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(aberto));
     });
-
-    // WhatsApp flutuante e rodapé
-    document.getElementById("waFab").addEventListener("click", ()=>{
-      const msg = "Olá! Quero alugar uma moto na LUG. Pode me passar as opções e condições?";
-      window.open(waLink(msg), "_blank");
-    });
-
-    document.getElementById("footerWhats").addEventListener("click", (e)=>{
-      e.preventDefault();
-      const msg = "Olá! Quero falar com a LUG sobre aluguel de motos.";
-      window.open(waLink(msg), "_blank");
-    });
+    mobileNav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ mobileNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }); });
   </script>
 </body>
 </html>
