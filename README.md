@@ -1,6 +1,6 @@
 # lugmotos
 
-Site público da LUG Motos: <https://www.lugmotos.com>
+Site público da LUG Motos: <https://www.lugmotos.com.br>
 
 - Página estática (HTML, CSS e JavaScript sem build), publicada pela Vercel.
 - Enviar para o ramo `main` publica no ar; outro ramo gera só uma prévia na Vercel.
