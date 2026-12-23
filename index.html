@@ -155,6 +155,12 @@
     .bike .pic{height:190px;display:flex;align-items:flex-end;justify-content:center;position:relative;padding:40px 18px 12px;background:linear-gradient(170deg,#f4f5fc 0%,#eef0fb 55%,#e3e6f6 100%)}
     .bike .pic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(29,26,92,.18))}
     .bike .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--navy);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+    .bike .disp{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:16px;padding:3px 10px;margin-bottom:-4px;border-radius:999px;background:#f1f2f8;border:1px solid var(--line);color:#5b5f78;white-space:nowrap;visibility:hidden}
+    .bike .disp::before{content:"";width:8px;height:8px;border-radius:50%;background:#a3a7bd}
+    .bike .disp.on{background:#e8f7ee;border-color:#bfe6cd;color:#17703c}
+    .bike .disp.on::before{background:#22a55a;box-shadow:0 0 0 3px rgba(34,165,90,.18)}
+    .bike .disp.ver{visibility:visible}
+    .bike .disp.fora{display:none}
     .bike .body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
     .bike h3{margin:0;font-size:19px;color:var(--navy)}
     .bike h3 small{display:block;font-size:13px;color:var(--muted);font-weight:600}
@@ -315,6 +321,10 @@
       .final{flex-direction:column;align-items:flex-start;padding:30px}
       .final h2{font-size:26px}
       footer .cols{grid-template-columns:1fr}
+    }
+    @media (max-width:360px){
+      .trust .item{flex-direction:column;align-items:flex-start;gap:8px}
+      .trust b{font-size:15px}
     }
   </style>
   <!-- Contador de visitas da Vercel (sem cookies, não identifica a pessoa) -->
@@ -835,8 +845,49 @@
           card.querySelector('[data-v="compra"]').textContent = v[1];
           card.querySelector('[data-v="caucao"]').textContent = v[2];
         });
+        mostrarFrota();
       });
     });
+
+    // Frota disponível agora, lida do sistema da LUG (só "tem ou não tem"; nunca a quantidade).
+    // Se a consulta falhar, nenhuma etiqueta aparece e o cliente segue pelo WhatsApp.
+    var FROTA_URL = "https://qvpqppvaubezgwrzuaoi.supabase.co/functions/v1/site-frota";
+    // O espaço da etiqueta já fica guardado, para a página não pular quando a resposta chegar.
+    var frota = null;
+    var frotaFalhou = !window.fetch;
+    document.querySelectorAll(".bike .body").forEach(function(body){
+      var s = document.createElement("span");
+      s.className = "disp" + (frotaFalhou ? " fora" : "");
+      s.setAttribute("aria-live", "polite");
+      s.textContent = "Disponível agora";
+      body.insertBefore(s, body.firstChild);
+    });
+    function mostrarFrota(){
+      document.querySelectorAll(".bike[data-bike]").forEach(function(card){
+        var s = card.querySelector(".disp");
+        var cidade = frota && frota[cidadeAtual];
+        var tem = cidade ? cidade[card.getAttribute("data-bike")] : undefined;
+        if (typeof tem !== "boolean") {
+          s.classList.remove("ver");
+          s.classList.toggle("fora", frotaFalhou || !!frota);
+          return;
+        }
+        s.textContent = tem ? "Disponível agora" : "Sob consulta";
+        s.classList.toggle("on", tem);
+        s.classList.remove("fora");
+        s.classList.add("ver");
+      });
+    }
+    (function lerFrota(){
+      if (frotaFalhou) return;
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var tempo = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 6000);
+      fetch(FROTA_URL, ctrl ? { signal: ctrl.signal } : {})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ if (d && d.ok) frota = d; else frotaFalhou = true; })
+        .catch(function(){ frotaFalhou = true; })
+        .then(function(){ clearTimeout(tempo); mostrarFrota(); });
+    })();
 
     // Menu do celular
     var menuBtn = document.querySelector(".menu-btn");
