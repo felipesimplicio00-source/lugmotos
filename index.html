@@ -468,7 +468,7 @@
               <h3>Honda CG 160 Titan<small>Mais acabamento para o dia a dia</small></h3>
               <div class="prices">
                 <div class="price main"><span>Aluguel</span><b>R$ <em data-v="aluguel">370</em></b><small>por semana</small></div>
-                <div class="price"><span>Opção de compra</span><b>R$ <em data-v="compra">390</em></b><small>por semana</small></div>
+                <div class="price"><span>Opção de compra</span><b>R$ <em data-v="compra">380</em></b><small>por semana</small></div>
               </div>
               <div class="deposit">Caução de R$ <em data-v="caucao">600</em> · valores a partir de</div>
               <a class="btn btn-ghost" href="#" data-wa-bike="Honda CG 160 Titan">Quero esta moto</a>
@@ -616,6 +616,9 @@
           <details open><summary>Preciso dar entrada?</summary><p>Em Fortaleza, para retirar a moto você paga a caução e a primeira semana. Em Sobral, só a caução: a primeira semana é paga na semana seguinte. Quando você devolve a moto, a caução é devolvida em até 20 dias úteis, descontados débitos e avarias.</p></details>
           <details><summary>Tem tempo mínimo de contrato?</summary><p>No aluguel, o mínimo é de 12 semanas; depois o contrato renova sozinho, sem data para acabar. Quem devolve a moto antes do mínimo perde parte da caução, conforme o contrato.</p></details>
           <details><summary>Tem análise de crédito?</summary><p>Sim. A LUG encaminha seus documentos para a seguradora, que faz a análise. Assim que o resultado sair, a nossa equipe avisa você pelo WhatsApp.</p></details>
+          <details><summary>Quanto tempo demora a análise?</summary><p>Em geral, cerca de 1h30 no horário comercial, depois que você manda a CNH e o comprovante de endereço. A nossa equipe avisa o resultado pelo WhatsApp.</p></details>
+          <details><summary>Como pago a semana?</summary><p>Por Pix. Toda semana você recebe o link da fatura no WhatsApp e também vê tudo no app da LUG. Pagando até um dia antes do vencimento, você ganha R$ 5 de desconto na semana.</p></details>
+          <details><summary>Vocês atendem outras cidades?</summary><p>Hoje atendemos Fortaleza e Sobral, e avaliamos atender cidades do interior. Fale com a nossa equipe pelo WhatsApp e conte qual é a sua cidade.</p></details>
           <details><summary>Quais documentos eu preciso?</summary><p>CNH válida e comprovante de endereço. Pode mandar tudo pelo WhatsApp.</p></details>
           <details><summary>Posso trabalhar com a moto em aplicativo?</summary><p>Pode. A moto pode ser usada no iFood, na 99 e em outros aplicativos.</p></details>
           <details><summary>Tem limite de quilometragem?</summary><p>Não. A moto não tem limite de km.</p></details>
@@ -717,10 +720,11 @@
     // WhatsApp oficial da LUG
     var WHATS = "5585998725140";
 
-    // Valores de referência por cidade (a partir de, por semana) — LUGAP em 22/12/2026.
-    // Próxima etapa: ler estes valores direto do LUGAP (mesma fonte da Luna).
+    // Valores "a partir de" por cidade: [aluguel, opção de compra, caução].
+    // Os valores de verdade vêm do LUGAP junto da frota (site-frota, mesmos planos da Luna);
+    // estes ficam só de reserva, se a consulta falhar (conferidos com o LUGAP em 23/12/2026).
     var VALORES = {
-      fortaleza: { start:[280,330,500], fan:[320,370,500], titan:[370,390,600], bros:[380,390,700] },
+      fortaleza: { start:[280,330,500], fan:[320,370,500], titan:[370,380,600], bros:[380,390,700] },
       sobral:    { start:[260,310,500], fan:[300,340,500], titan:[350,360,600], bros:[360,370,700] }
     };
     var RETIRADA = {
@@ -839,15 +843,45 @@
         cidadeAtual = btn.getAttribute("data-city");
         document.querySelectorAll("[data-city]").forEach(function(b){ b.setAttribute("aria-pressed", String(b === btn)); });
         document.getElementById("retirada").textContent = RETIRADA[cidadeAtual];
-        document.querySelectorAll("[data-bike]").forEach(function(card){
-          var v = VALORES[cidadeAtual][card.getAttribute("data-bike")];
-          card.querySelector('[data-v="aluguel"]').textContent = v[0];
-          card.querySelector('[data-v="compra"]').textContent = v[1];
-          card.querySelector('[data-v="caucao"]').textContent = v[2];
-        });
         mostrarFrota();
       });
     });
+
+    // R$ sem centavos quando é valor redondo; com vírgula quando tem centavos.
+    function reais(n){
+      return n % 1 === 0 ? String(n) : n.toFixed(2).replace(".", ",");
+    }
+    function valorOk(n){ return typeof n === "number" && isFinite(n) && n > 0; }
+    function mostrarValores(){
+      var lugap = frota && frota.precos && frota.precos[cidadeAtual];
+      document.querySelectorAll(".bike[data-bike]").forEach(function(card){
+        var bike = card.getAttribute("data-bike");
+        var reserva = VALORES[cidadeAtual][bike];
+        var p = lugap && lugap[bike] || {};
+        var v = [
+          valorOk(p.aluguel) ? p.aluguel : reserva[0],
+          valorOk(p.compra) ? p.compra : reserva[1],
+          valorOk(p.caucao) ? p.caucao : reserva[2]
+        ];
+        card.querySelector('[data-v="aluguel"]').textContent = reais(v[0]);
+        card.querySelector('[data-v="compra"]').textContent = reais(v[1]);
+        card.querySelector('[data-v="caucao"]').textContent = reais(v[2]);
+      });
+    }
+
+    // Motos disponíveis na cidade aparecem primeiro; entre elas, a ordem de sempre.
+    var cartoes = Array.prototype.slice.call(document.querySelectorAll(".bike[data-bike]"));
+    function ordenarCartoes(){
+      var cidade = frota && frota[cidadeAtual];
+      var lista = cartoes.slice();
+      if (cidade) lista.sort(function(a, b){
+        var ta = cidade[a.getAttribute("data-bike")] === true ? 0 : 1;
+        var tb = cidade[b.getAttribute("data-bike")] === true ? 0 : 1;
+        return ta - tb || cartoes.indexOf(a) - cartoes.indexOf(b);
+      });
+      var grade = cartoes[0].parentNode;
+      lista.forEach(function(c){ grade.appendChild(c); });
+    }
 
     // Frota disponível agora, lida do sistema da LUG (só "tem ou não tem"; nunca a quantidade).
     // Se a consulta falhar, nenhuma etiqueta aparece e o cliente segue pelo WhatsApp.
@@ -863,6 +897,8 @@
       body.insertBefore(s, body.firstChild);
     });
     function mostrarFrota(){
+      mostrarValores();
+      ordenarCartoes();
       document.querySelectorAll(".bike[data-bike]").forEach(function(card){
         var s = card.querySelector(".disp");
         var cidade = frota && frota[cidadeAtual];
