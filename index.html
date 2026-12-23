@@ -120,15 +120,10 @@
     .checks li{display:flex;align-items:center;gap:8px}
     .checks svg{width:18px;height:18px;color:#4ade80}
 
-    .form-card{background:#fff;color:var(--text);border-radius:20px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
-    .form-card h2{margin:0;font-size:21px;color:var(--navy)}
-    .form-card p{margin:4px 0 18px;color:var(--muted);font-size:14px}
-    .field{margin-bottom:12px}
-    .field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--text)}
-    .field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--text)}
-    .field input:focus,.field select:focus{outline:none;border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(42,37,128,.12)}
-    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .form-card .btn{width:100%;margin-top:6px;padding:15px}
+    .hero-photo{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.14)}
+    .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+    .hero-photo figcaption{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.95);color:var(--navy);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
+    .hero-photo figcaption svg{width:16px;height:16px;color:var(--pink)}
     .form-note{font-size:12px !important;margin:12px 0 0 !important;text-align:center}
     .form-note a{color:var(--navy-2)}
 
@@ -226,7 +221,6 @@
     /* Lojas */
     .stores{display:grid;grid-template-columns:1fr 1fr;gap:22px}
     .store{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-    .store .photo{width:100%;height:190px;object-fit:cover;display:block}
     .store .hours{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text);margin:-8px 0 16px}
     .store .hours svg{width:18px;height:18px;color:var(--pink);flex:none}
     .store .map{height:190px;background:linear-gradient(135deg,#e7e9f7,#f3e8f0);position:relative;overflow:hidden}
@@ -278,8 +272,6 @@
       .hero p.lead{font-size:17px}
       .hero .ctas .btn{flex:1}
       .checks{gap:8px 16px;font-size:13px}
-      .form-card{padding:20px}
-      .field-row{grid-template-columns:1fr}
       section.block{padding:60px 0}
       .head h2{font-size:28px}
       .bikes,.steps,.plans,.perks,.stores{grid-template-columns:1fr}
@@ -371,40 +363,10 @@
           </ul>
         </div>
 
-        <aside class="form-card" id="proposta" aria-labelledby="form-title">
-          <h2 id="form-title">Receba sua proposta</h2>
-          <p>Preencha e continue a conversa com a nossa equipe no WhatsApp.</p>
-          <form id="leadForm" novalidate>
-            <div class="field">
-              <label for="nome">Nome</label>
-              <input id="nome" name="nome" autocomplete="name" placeholder="Seu nome completo" required />
-            </div>
-            <div class="field">
-              <label for="whats">WhatsApp</label>
-              <input id="whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 9 0000-0000" required />
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="cidade">Cidade</label>
-                <select id="cidade" name="cidade" required>
-                  <option value="Fortaleza">Fortaleza</option>
-                  <option value="Sobral">Sobral</option>
-                  <option value="Outra cidade">Outra cidade</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="plano">Plano</label>
-                <select id="plano" name="plano">
-                  <option value="Quero entender os dois">Ainda não sei</option>
-                  <option value="Aluguel">Aluguel</option>
-                  <option value="Opção de compra">Opção de compra</option>
-                </select>
-              </div>
-            </div>
-            <button class="btn btn-pink" type="submit">Receber proposta no WhatsApp</button>
-            <p class="form-note">Seus dados servem só para o atendimento. <a href="/privacidade.html">Política de privacidade</a></p>
-          </form>
-        </aside>
+        <figure class="hero-photo">
+          <img src="/img/loja-fortaleza.webp" alt="Loja da LUG em Fortaleza, com motos Honda Bros em frente à parede com a marca Lug" width="1200" height="900" fetchpriority="high" />
+          <figcaption><svg><use href="#i-pin"/></svg>Nossa loja em Fortaleza</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -592,7 +554,7 @@
         </div>
         <div class="stores">
           <div class="store">
-            <img class="photo" src="/img/loja-fortaleza.webp" alt="Loja da LUG em Fortaleza, com motos Honda Bros em frente à parede com a marca Lug" width="1200" height="900" loading="lazy" />
+            <div class="map"><svg><use href="#i-pin"/></svg></div>
             <div class="body">
               <h3>Fortaleza</h3>
               <p>Rua Amélia Benebien, 515 — Papicu, Fortaleza – CE</p>
@@ -718,27 +680,6 @@
           card.querySelector('[data-v="caucao"]').textContent = v[2];
         });
       });
-    });
-
-    // Formulário: abre o WhatsApp com a mensagem pronta.
-    // Próxima etapa: gravar o contato no CRM antes de abrir (o contato não se perde se a pessoa desistir).
-    document.getElementById("leadForm").addEventListener("submit", function(e){
-      e.preventDefault();
-      var nome = document.getElementById("nome");
-      var whats = document.getElementById("whats");
-      var ok = true;
-      [nome, whats].forEach(function(f){
-        var vazio = !f.value.trim() || (f === whats && f.value.replace(/\D/g, "").length < 10);
-        f.style.borderColor = vazio ? "#e5307f" : "";
-        if (vazio) ok = false;
-      });
-      if (!ok) return;
-      var msg = "Olá! Meu nome é " + nome.value.trim() + ".\n" +
-        "Meu WhatsApp: " + whats.value.trim() + "\n" +
-        "Cidade: " + document.getElementById("cidade").value + "\n" +
-        "Plano: " + document.getElementById("plano").value + "\n\n" +
-        "Vim pelo site e quero saber as motos disponíveis e os valores.";
-      abrirWhats(msg);
     });
 
     // Menu do celular
